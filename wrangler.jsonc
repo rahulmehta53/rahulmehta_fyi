@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rahulmehta-fyi",
+  "compatibility_date": "2026-11-01",
+  // Static site only: Astro builds to ./dist, Cloudflare serves it from the edge.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // Wrangler creates the DNS records and certificate for these on deploy.
+  "routes": [
+    { "pattern": "rahulmehta.fyi", "custom_domain": true },
+    { "pattern": "www.rahulmehta.fyi", "custom_domain": true }
+  ]
+}

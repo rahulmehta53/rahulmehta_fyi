@@ -1,0 +1,217 @@
+---
+import Base from "../layouts/Base.astro";
+import { projects, alsoShipped } from "../data/projects";
+---
+
+<Base
+  title="Rahul Mehta — Full-stack Developer"
+  description="Full-stack developer building web apps, Chrome extensions, real-time video, and Tauri desktop clients."
+>
+  <main class="page">
+    <header>
+      <h1>Rahul Mehta</h1>
+      <p class="lede">
+        Full-stack developer. I build web apps, Chrome extensions, real-time video (WebRTC) and desktop clients in
+        Tauri + Rust, from Figma to production.
+      </p>
+      <nav class="links">
+        <a class="primary" href="/resume">Resume</a>
+        <a href="https://github.com/rahulmehta53">GitHub</a>
+        <a href="https://www.linkedin.com/in/rahulmehtadev/">LinkedIn</a>
+        <a href="mailto:rahulmehta5432@gmail.com">Email</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>Projects</h2>
+      <ul class="projects">
+        {
+          projects.map((p) => (
+            <li>
+              <div class="project-head">
+                {p.url ? <a href={p.url}>{p.name}</a> : <span>{p.name}</span>}
+                {p.demo && (
+                  <a class="tag" href={p.demo}>
+                    Demo
+                  </a>
+                )}
+              </div>
+              <p>{p.blurb}</p>
+              <p class="stack">{p.stack}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="also">
+        <b>Also shipped:</b>
+        {
+          alsoShipped.map((p, i) => (
+            <>
+              {i > 0 && " · "}
+              <a href={p.url}>{p.name}</a>
+            </>
+          ))
+        }
+      </p>
+    </section>
+  </main>
+</Base>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #eef0f3;
+    color: #333a45;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+</style>
+
+<style>
+  .page {
+    --ink: #14181f;
+    --muted: #6b7280;
+    --rule: #d6dae1;
+    --link: #1d4ed8;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 72px 24px 64px;
+  }
+
+  h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .lede {
+    margin-top: 14px;
+    font-size: 1.05rem;
+    max-width: 60ch;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .links a {
+    padding: 7px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    border-color: var(--link);
+    color: var(--link);
+  }
+
+  .links a.primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .links a.primary:hover {
+    background: var(--link);
+    border-color: var(--link);
+  }
+
+  section {
+    margin-top: 56px;
+  }
+
+  h2 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .projects {
+    list-style: none;
+  }
+
+  .projects li {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .project-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-weight: 650;
+    font-size: 1.02rem;
+    color: var(--ink);
+  }
+
+  .project-head a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .project-head a:hover {
+    color: var(--link);
+    border-bottom-color: var(--link);
+  }
+
+  .project-head .tag {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .projects p {
+    margin-top: 4px;
+    font-size: 0.94rem;
+  }
+
+  .projects .stack {
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .also {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .also b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .also a {
+    color: #333a45;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .also a:hover {
+    color: var(--link);
+    border-bottom-color: var(--link);
+  }
+</style>
