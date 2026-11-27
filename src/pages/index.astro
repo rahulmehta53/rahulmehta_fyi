@@ -1,60 +1,149 @@
 ---
 import Base from "../layouts/Base.astro";
+import DemoVideo from "../components/DemoVideo.astro";
 import { projects, alsoShipped } from "../data/projects";
+
+const featured = projects.filter((p) => p.video);
+const more = projects.filter((p) => !p.video);
+const year = new Date().getFullYear();
 ---
 
 <Base
   title="Rahul Mehta — Full-stack Developer"
-  description="Full-stack developer building web apps, Chrome extensions, real-time video, and Tauri desktop clients."
+  description="Full-stack developer building web apps, Chrome extensions, real-time video (WebRTC), and Tauri desktop clients. Project demos and resume."
 >
-  <main class="page">
-    <header>
+  <div class="site">
+    <nav class="topbar" aria-label="Site">
+      <a class="brand" href="/">Rahul Mehta</a>
+      <div class="topbar-links">
+        <a href="#demos">Projects</a>
+        <a href="/resume">Resume</a>
+        <a href="https://github.com/rahulmehta53">GitHub</a>
+      </div>
+    </nav>
+
+    <header class="hero">
       <h1>Rahul Mehta</h1>
       <p class="lede">
-        Full-stack developer. I build web apps, Chrome extensions, real-time video (WebRTC) and desktop clients in
-        Tauri + Rust, from Figma to production.
+        Full-stack developer, three years shipping production software: web apps, Chrome extensions, real-time video
+        (WebRTC), and native desktop clients in Tauri + Rust, taken from Figma to deployment.
       </p>
-      <nav class="links">
-        <a class="primary" href="/resume">Resume</a>
-        <a href="https://github.com/rahulmehta53">GitHub</a>
-        <a href="https://www.linkedin.com/in/rahulmehtadev/">LinkedIn</a>
-        <a href="mailto:rahulmehta5432@gmail.com">Email</a>
-      </nav>
+      <div class="cta">
+        <a class="btn btn-primary" href="/resume">View resume</a>
+        <a class="btn" href="mailto:rahulmehta5432@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/rahulmehtadev/">LinkedIn</a>
+        <a class="btn" href="https://github.com/rahulmehta53">GitHub</a>
+      </div>
     </header>
 
-    <section>
-      <h2>Projects</h2>
-      <ul class="projects">
-        {
-          projects.map((p) => (
-            <li>
-              <div class="project-head">
-                {p.url ? <a href={p.url}>{p.name}</a> : <span>{p.name}</span>}
-                {p.demo && (
-                  <a class="tag" href={p.demo}>
-                    Demo
-                  </a>
-                )}
+    <section id="demos" class="section" aria-labelledby="demos-title">
+      <div class="section-head">
+        <h2 id="demos-title">Project demos</h2>
+        <p>Recorded walkthroughs of things I've built and shipped.</p>
+      </div>
+
+      {
+        featured.map((p, i) => (
+          <article class="feature" id={p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
+            <DemoVideo video={p.video!} title={p.name} />
+            <div class="feature-body">
+              <div class="feature-main">
+                <p class="feature-index">
+                  {String(i + 1).padStart(2, "0")} · {p.video!.label}
+                </p>
+                <h3>
+                  {p.name} <span class="tagline">— {p.tagline}</span>
+                </h3>
+                <p class="summary">{p.summary}</p>
+                <ul class="highlights">
+                  {p.highlights.map((h) => (
+                    <li>{h}</li>
+                  ))}
+                </ul>
               </div>
-              <p>{p.blurb}</p>
-              <p class="stack">{p.stack}</p>
-            </li>
+              <aside class="feature-side">
+                <p class="meta">{p.meta}</p>
+                <ul class="chips" aria-label="Tech stack">
+                  {p.stack.map((s) => (
+                    <li>{s}</li>
+                  ))}
+                </ul>
+                <div class="feature-links">
+                  {p.links.map((l) => (
+                    <a href={l.href}>{l.label} ↗</a>
+                  ))}
+                </div>
+              </aside>
+            </div>
+          </article>
+        ))
+      }
+    </section>
+
+    <section class="section" aria-labelledby="more-title">
+      <div class="section-head">
+        <h2 id="more-title">{more.length > 0 ? "More projects" : "Also shipped"}</h2>
+      </div>
+      {more.length > 0 && (
+      <div class="grid">
+        {
+          more.map((p) => (
+            <article class="card">
+              <div class="card-head">
+                <h3>{p.name}</h3>
+                <span class="meta">{p.meta}</span>
+              </div>
+              <p class="tagline-line">{p.tagline}</p>
+              <p class="summary">{p.summary}</p>
+              <ul class="highlights">
+                {p.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+              <ul class="chips" aria-label="Tech stack">
+                {p.stack.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+              {p.links.length > 0 && (
+                <div class="feature-links">
+                  {p.links.map((l) => (
+                    <a href={l.href}>{l.label} ↗</a>
+                  ))}
+                </div>
+              )}
+            </article>
           ))
         }
-      </ul>
-      <p class="also">
-        <b>Also shipped:</b>
+      </div>
+      )}
+      <p class:list={["also", { solo: more.length === 0 }]}>
+        {more.length > 0 && <b>Also shipped:</b>}
         {
-          alsoShipped.map((p, i) => (
+          alsoShipped.map((l, i) => (
             <>
-              {i > 0 && " · "}
-              <a href={p.url}>{p.name}</a>
+              {i > 0 && <span class="sep">·</span>}
+              <a href={l.href}>{l.label}</a>
             </>
           ))
         }
       </p>
     </section>
-  </main>
+
+    <footer class="footer">
+      <div>
+        <p class="footer-title">Let's work together.</p>
+        <p>Available immediately for full-time roles: on-site in Noida / NCR, hybrid, or remote.</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:rahulmehta5432@gmail.com">rahulmehta5432@gmail.com</a>
+        <a href="/resume">Resume</a>
+        <a href="https://www.linkedin.com/in/rahulmehtadev/">LinkedIn</a>
+        <a href="https://github.com/rahulmehta53">GitHub</a>
+      </div>
+      <p class="copyright">© {year} Rahul Mehta</p>
+    </footer>
+  </div>
 </Base>
 
 <style is:global>
@@ -66,146 +155,345 @@ import { projects, alsoShipped } from "../data/projects";
     padding: 0;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: #eef0f3;
+    background: #f6f7f9;
     color: #333a45;
-    line-height: 1.5;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 </style>
 
 <style>
-  .page {
+  .site {
     --ink: #14181f;
+    --body: #333a45;
     --muted: #6b7280;
-    --rule: #d6dae1;
+    --rule: #e2e5ea;
+    --chip: #eef0f4;
     --link: #1d4ed8;
-    max-width: 680px;
+    max-width: 1040px;
     margin: 0 auto;
-    padding: 72px 24px 64px;
+    padding: 0 28px;
   }
 
-  h1 {
-    font-size: 2.4rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: var(--ink);
-    line-height: 1.1;
+  a {
+    color: inherit;
   }
 
-  .lede {
-    margin-top: 14px;
-    font-size: 1.05rem;
-    max-width: 60ch;
+  a:focus-visible,
+  .btn:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
-  .links {
+  /* --- top bar --- */
+  .topbar {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 22px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0;
   }
 
-  .links a {
-    padding: 7px 14px;
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    background: #fff;
+  .brand {
+    font-weight: 700;
     color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+
+  .topbar-links {
+    display: flex;
+    gap: 22px;
     font-size: 0.92rem;
-    font-weight: 500;
+  }
+
+  .topbar-links a {
+    color: var(--muted);
     text-decoration: none;
   }
 
-  .links a:hover {
+  .topbar-links a:hover {
+    color: var(--ink);
+  }
+
+  /* --- hero --- */
+  .hero {
+    padding: 64px 0 72px;
+    max-width: 760px;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 6vw, 3.8rem);
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    color: var(--ink);
+  }
+
+  .lede {
+    margin-top: 18px;
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    line-height: 1.6;
+    max-width: 62ch;
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 550;
+    text-decoration: none;
+    transition:
+      border-color 0.15s,
+      color 0.15s,
+      background 0.15s;
+  }
+
+  .btn:hover {
     border-color: var(--link);
     color: var(--link);
   }
 
-  .links a.primary {
+  .btn-primary {
     background: var(--ink);
     border-color: var(--ink);
     color: #fff;
   }
 
-  .links a.primary:hover {
+  .btn-primary:hover {
     background: var(--link);
     border-color: var(--link);
+    color: #fff;
   }
 
-  section {
-    margin-top: 56px;
+  /* --- sections --- */
+  .section {
+    padding-top: 24px;
+    scroll-margin-top: 16px;
+  }
+
+  .section + .section {
+    margin-top: 72px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 36px;
   }
 
   h2 {
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--rule);
   }
 
-  .projects {
-    list-style: none;
+  .section-head p {
+    font-size: 0.9rem;
+    color: var(--muted);
   }
 
-  .projects li {
-    padding: 18px 0;
-    border-bottom: 1px solid var(--rule);
+  /* --- featured demo --- */
+  .feature + .feature {
+    margin-top: 88px;
   }
 
-  .project-head {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    font-weight: 650;
-    font-size: 1.02rem;
+  .feature-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 40px;
+    margin-top: 26px;
+  }
+
+  .feature-index {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  h3 {
+    margin-top: 6px;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
     color: var(--ink);
   }
 
-  .project-head a {
-    color: inherit;
-    text-decoration: none;
-    border-bottom: 1px solid var(--rule);
+  .tagline {
+    font-weight: 400;
+    color: var(--muted);
   }
 
-  .project-head a:hover {
-    color: var(--link);
-    border-bottom-color: var(--link);
+  .summary {
+    margin-top: 10px;
+    font-size: 1rem;
   }
 
-  .project-head .tag {
+  .highlights {
+    margin-top: 14px;
+    list-style: none;
+    display: grid;
+    gap: 7px;
+  }
+
+  .highlights li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+
+  .highlights li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a3acb9;
+  }
+
+  .feature-side {
+    padding-top: 26px;
+  }
+
+  .meta {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .chips li {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--body);
     font-size: 0.78rem;
     font-weight: 500;
-    color: var(--muted);
   }
 
-  .projects p {
-    margin-top: 4px;
-    font-size: 0.94rem;
+  .feature-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 16px;
   }
 
-  .projects .stack {
-    font-size: 0.84rem;
+  .feature-links a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--link);
+    text-decoration: none;
+  }
+
+  .feature-links a:hover {
+    text-decoration: underline;
+  }
+
+  /* --- more projects --- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+  }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .card h3 {
+    margin-top: 0;
+    font-size: 1.2rem;
+  }
+
+  .tagline-line {
+    margin-top: 2px;
     color: var(--muted);
+    font-size: 0.93rem;
+  }
+
+  .card .summary {
+    font-size: 0.95rem;
+  }
+
+  .card .chips {
+    margin-top: auto;
+    padding-top: 18px;
   }
 
   .also {
-    margin-top: 16px;
-    font-size: 0.9rem;
+    margin-top: 24px;
+    font-size: 0.92rem;
     color: var(--muted);
+  }
+
+  .also.solo {
+    margin-top: 0;
+    font-size: 0.98rem;
   }
 
   .also b {
     color: var(--ink);
     font-weight: 600;
+    margin-right: 4px;
   }
 
   .also a {
-    color: #333a45;
+    color: var(--body);
     text-decoration: none;
     border-bottom: 1px solid var(--rule);
   }
@@ -213,5 +501,87 @@ import { projects, alsoShipped } from "../data/projects";
   .also a:hover {
     color: var(--link);
     border-bottom-color: var(--link);
+  }
+
+  .sep {
+    padding: 0 6px;
+    color: #b9c0ca;
+  }
+
+  /* --- footer --- */
+  .footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px 40px;
+    align-items: end;
+    margin-top: 110px;
+    padding: 36px 0 44px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .footer-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .footer p {
+    font-size: 0.93rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 0.92rem;
+  }
+
+  .footer-links a {
+    color: var(--body);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .footer-links a:hover {
+    color: var(--link);
+    border-bottom-color: var(--link);
+  }
+
+  .copyright {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 0.82rem !important;
+  }
+
+  /* --- small screens --- */
+  @media (max-width: 760px) {
+    .site {
+      padding: 0 18px;
+    }
+
+    .topbar-links {
+      gap: 16px;
+    }
+
+    .hero {
+      padding: 36px 0 48px;
+    }
+
+    .feature-body {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .feature-side {
+      padding-top: 18px;
+    }
+
+    .feature + .feature {
+      margin-top: 64px;
+    }
+
+    .footer {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

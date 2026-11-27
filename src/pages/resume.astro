@@ -1,186 +1,164 @@
 ---
+// Body synced from D:\Code\Life\02-Areas\career\resume\resume-v3.html (plus the site nav links in .hint).
 import Base from "../layouts/Base.astro";
 import "../styles/resume.css";
 ---
 
 <Base
   title="Rahul Mehta — Resume"
-  description="Full-stack developer: React, Next.js, TypeScript, WebRTC, Supabase, Tauri and Rust. One-page resume and project demos."
+  description="Full-stack developer: React, Next.js, TypeScript, WebRTC, Supabase, Tauri and Rust. One-page A4 resume."
 >
-  <div class="hint">
-    <span>A4 · one page</span>
-    <a href="/">Home</a>
-    <a href="#demos">Project Demos ↓</a>
-    <button onclick="window.print()">Save as PDF</button>
-  </div>
+<div class="hint">
+  <a href="/">← Home</a>
+  <span>A4 · one page</span>
+  <a href="/#demos">Project demos</a>
+  <button onclick="window.print()">Save as PDF</button>
+</div>
 
-  <main class="sheet">
+<main class="sheet">
 
-    <header>
-      <h1>Rahul Mehta</h1>
-      <div class="contact">
-        <div>Noida, Uttar Pradesh<span class="dot">·</span><a href="tel:+918076805952">+91 80768 05952</a><span
-            class="dot">·</span><a href="mailto:rahulmehta5432@gmail.com">rahulmehta5432@gmail.com</a><span
-            class="dot">·</span>Available immediately</div>
-        <div><a href="https://www.linkedin.com/in/rahulmehtadev/">linkedin.com/in/rahulmehtadev</a><span
-            class="dot">·</span><a href="https://github.com/rahulmehta53">github.com/rahulmehta53</a></div>
-      </div>
-    </header>
+  <header>
+    <h1>Rahul Mehta</h1>
+    <div class="contact">
+      <div>Noida, Uttar Pradesh<span class="dot">·</span><a href="tel:+918076805952">+91 80768 05952</a><span
+          class="dot">·</span><a href="mailto:rahulmehta5432@gmail.com">rahulmehta5432@gmail.com</a><span
+          class="dot">·</span>Available immediately</div>
+      <div><a href="https://www.linkedin.com/in/rahulmehtadev/">linkedin.com/in/rahulmehtadev</a><span
+          class="dot">·</span><a href="https://github.com/rahulmehta53">github.com/rahulmehta53</a></div>
+    </div>
+  </header>
 
-    <section>
-      <p class="lede">
-        <strong>Full-stack developer, three years shipping production software</strong> — web apps, Chrome extensions, and
-        real-time video (WebRTC), taken from Figma to deployment. React, Next.js, and TypeScript on the frontend;
-        PostgreSQL and Supabase on the backend; Tauri and Rust for native desktop clients.
-      </p>
-    </section>
-
-    <section>
-      <h2>Technical Skills</h2>
-      <dl class="skills">
-        <dt>Languages</dt>
-        <dd>TypeScript, JavaScript (ES6+), Rust, Python, SQL</dd>
-        <dt>Frontend</dt>
-        <dd>React, Next.js, SolidJS, Tailwind CSS, Zustand, Vite, HTML5 / CSS3</dd>
-        <dt>Real-time &amp; Backend</dt>
-        <dd>WebRTC, LiveKit, PostgreSQL, Supabase, Node.js, REST APIs</dd>
-        <dt>Desktop &amp; Extensions</dt>
-        <dd>Tauri, Chrome Extensions (Manifest V3), WXT, CRXJS</dd>
-        <dt>Tooling</dt>
-        <dd>Git, GitHub Actions, Playwright, FFmpeg, Docker, RunPod</dd>
-      </dl>
-    </section>
-
-    <section>
-      <h2>Experience</h2>
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title">Independent Software Developer</span>
-          <span class="entry-date">2023 — present</span>
-        </div>
-        <ul>
-          <li>Shipped web apps, Chrome extensions, and desktop utilities end to end — from Figma UI to production on
-            Cloudflare, Vercel, and the Chrome Web Store.</li>
-          <li>Built Windows desktop shells in <strong>Tauri + Rust</strong> with typed IPC commands for always-on-top
-            windowing, system tray, global shortcuts, deep-link auth, and background auto-updates.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>Projects</h2>
-
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title"><a href="https://10ktasks.com">10kTasks</a> <span class="desc">— real-time
-              WebRTC body-doubling platform</span></span>
-          <span class="entry-date"><a href="https://10ktasks.com">10ktasks.com</a></span>
-        </div>
-        <div class="stack">TypeScript · React · Rust · Tauri 2 · LiveKit (WebRTC) · PostgreSQL / Supabase · Next.js</div>
-        <ul>
-          <li>Built a single-codebase <strong>React + TypeScript</strong> app on Cloudflare packaged for Windows with
-            <strong>Tauri 2 / Rust</strong> (<strong>~3.2 MB</strong> installer): always-on-top sidebar, floating call
-            widget, tray, deep-link auth, and auto-updater.</li>
-          <li>Self-hosted <strong>LiveKit SFU + TURN/TLS</strong> via Docker &amp; Caddy on a <strong>Hetzner
-              VPS</strong> for firewall-resilient 1:1 WebRTC rooms and Document PiP widgets, with room JWTs from
-            <strong>Supabase Edge Functions</strong>.</li>
-          <li>Designed a <strong>PostgreSQL/Supabase</strong> backend with no app server: all writes via
-            <code>SECURITY DEFINER</code> RPCs behind RLS, atomic matchmaking via <code>FOR UPDATE SKIP LOCKED</code>,
-            and <code>pg_cron</code> scheduling.</li>
-          <li>Built the <strong>Next.js</strong> marketing site with a headless <strong>Playwright + FFmpeg</strong>
-            pipeline that renders UI demo videos.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title">Storyboard Engine <span class="desc">— AI story-to-video pipeline &amp; review
-              studio</span></span>
-          <span class="entry-date">2026</span>
-        </div>
-        <div class="stack">Python · FastAPI · React · TypeScript · ComfyUI API · RunPod · FFmpeg</div>
-        <ul>
-          <li>Multi-stage <strong>Python</strong> pipeline turning scripts into <strong>Kokoro TTS</strong> audio,
-            <strong>ComfyUI</strong> renders on <strong>RunPod GPUs</strong> (swappable Qwen / FLUX backends, character
-            anchoring), and <strong>FFmpeg</strong> 1080p video (<strong>630 panels / 86-min</strong> in <strong>~1.5
-              GPU-hours</strong>).</li>
-          <li>Shipped a local <strong>FastAPI + React</strong> QA studio backed by SQLite job queues, priority
-            re-render lanes, and keyboard review.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title"><a
-              href="https://chromewebstore.google.com/detail/blockit-time-blocking/hgoeelahkegphefndkijgcdifennoacl">Blockit</a>
-            <span class="desc">— time-blocking side panel</span></span>
-          <span class="entry-date">Chrome Web Store</span>
-        </div>
-        <div class="stack">TypeScript · React · Zustand · Tailwind CSS · Chrome Extensions (MV3)</div>
-        <ul>
-          <li>Published Chrome side-panel extension for hourly block scheduling directly alongside active tabs.</li>
-          <li>Persisted timers across MV3 service-worker sleep via <code>chrome.alarms</code>,
-            <code>chrome.storage</code>, and <code>chrome.offscreen</code> audio chimes.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title"><a href="https://github.com/rahulmehta53/extension-explorer">Extension
-              Explorer</a> <span class="desc">— Playwright extension sandbox &amp; DOM style extractor</span></span>
-          <span class="entry-date"><a href="https://github.com/rahulmehta53/extension-explorer">GitHub</a> · <a
-              href="#demos">Demo</a></span>
-        </div>
-        <div class="stack">JavaScript · React 19 · Node.js · Express 5 · Playwright · Tailwind CSS</div>
-        <ul>
-          <li>Built a <strong>Node.js / Express + Playwright</strong> workbench booting MV3 extensions in isolated Chromium.</li>
-          <li>Injected a <strong>Shadow DOM</strong> extractor saving computed CSS, variables, and crops into a <strong>React</strong> lab.</li>
-        </ul>
-      </div>
-
-      <p class="also">
-        <b>Also shipped:</b> <a href="https://glidescape.vercel.app">GlideScape</a> · <a
-          href="https://chromewebstore.google.com/detail/youtube-content-filter/mmljiknbgchgaodppfollibfkagagoja">YouTube
-          Content Filter</a> · <a
-          href="https://chromewebstore.google.com/detail/chat-notifier/lamlbnlkecghnggbkfdhjckfinolpmgk">Chat
-          Notifier</a> · <a href="https://github.com/rahulmehta53/vantage-newtab">Vantage</a>
-      </p>
-    </section>
-
-    <section>
-      <h2>Education</h2>
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-title">B.Tech, Electrical &amp; Electronics Engineering <span class="desc">— ADGIPS, New Delhi</span></span>
-          <span class="entry-date">2017 — 2021</span>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <section id="demos" class="demos-sheet">
-    <h2>Project Demos</h2>
-
-    <article class="demo-card">
-      <div class="demo-meta">
-        <div class="demo-header">
-          <span class="demo-title"><a href="https://github.com/rahulmehta53/extension-explorer">Extension Explorer</a> <span>— MV3 sandbox &amp; DOM style extractor</span></span>
-          <span class="demo-tag"><a href="https://github.com/rahulmehta53/extension-explorer">GitHub Repo</a> · 18s Walkthrough</span>
-        </div>
-        <div class="demo-stack">React 19 · Vite · Express 5 · Playwright · Tailwind CSS · Framer Motion</div>
-        <p class="demo-desc">
-          Unified workspace for loading extensions in an isolated Playwright Chromium sandbox, inspecting technical specs
-          and computed CSS DOM crops in a Bento vault, and previewing extracted React components side-by-side with live
-          JSX source.
-        </p>
-      </div>
-      <div class="demo-video-wrap">
-        <video controls muted playsinline preload="metadata" poster="/assets/videos/extension-explorer.jpg">
-          <source src="/assets/videos/extension-explorer.mp4" type="video/mp4">
-          <source src="/assets/videos/extension-explorer.webm" type="video/webm">
-        </video>
-      </div>
-    </article>
+  <section>
+    <p class="lede">
+      <strong>Full-stack developer, three years shipping production software</strong> — web apps, Chrome extensions, and
+      real-time video (WebRTC), taken from Figma to deployment. React, Next.js, and TypeScript on the frontend;
+      PostgreSQL and Supabase on the backend; Tauri and Rust for native desktop clients.
+    </p>
   </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt>
+      <dd>TypeScript, JavaScript (ES6+), Rust, Python, SQL</dd>
+      <dt>Frontend</dt>
+      <dd>React, Next.js, SolidJS, Redux Toolkit, Zustand, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Vite</dd>
+      <dt>Backend &amp; Real-time</dt>
+      <dd>Node.js, Express, MERN stack, FastAPI, REST APIs, WebRTC, LiveKit</dd>
+      <dt>Databases</dt>
+      <dd>PostgreSQL, MySQL, MongoDB, Supabase</dd>
+      <dt>Desktop &amp; Extensions</dt>
+      <dd>Tauri, Chrome Extensions (Manifest V3), WXT, CRXJS</dd>
+      <dt>Cloud &amp; Tooling</dt>
+      <dd>AWS (S3, EC2), Docker, CI/CD (GitHub Actions), Git, Playwright, FFmpeg, RunPod</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Independent Software Developer</span>
+        <span class="entry-date">2023 — present</span>
+      </div>
+      <ul>
+        <li>Shipped web apps, Chrome extensions, and desktop utilities end to end — from Figma UI to production on
+          Cloudflare, Vercel, and the Chrome Web Store.</li>
+        <li>Built Windows desktop shells in <strong>Tauri + Rust</strong> with typed IPC commands for always-on-top
+          windowing, system tray, global shortcuts, deep-link auth, and background auto-updates.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title"><a href="https://10ktasks.com">10kTasks</a> <span class="desc">— real-time
+            WebRTC body-doubling platform</span></span>
+        <span class="entry-date"><a href="https://10ktasks.com">10ktasks.com</a></span>
+      </div>
+      <div class="stack">TypeScript · React · Rust · Tauri 2 · LiveKit (WebRTC) · PostgreSQL / Supabase · Next.js</div>
+      <ul>
+        <li>Built a single-codebase <strong>React + TypeScript</strong> app on Cloudflare packaged for Windows with
+          <strong>Tauri 2 / Rust</strong> (<strong>~3.2 MB</strong> installer): always-on-top sidebar, floating call
+          widget, tray, deep-link auth, and auto-updater.</li>
+        <li>Self-hosted <strong>LiveKit SFU + TURN/TLS</strong> via Docker &amp; Caddy on a <strong>Hetzner
+            VPS</strong> for firewall-resilient 1:1 WebRTC rooms and Document PiP widgets, with room JWTs from
+          <strong>Supabase Edge Functions</strong>.</li>
+        <li>Designed a <strong>PostgreSQL/Supabase</strong> backend with no app server: all writes via
+          <code>SECURITY DEFINER</code> RPCs behind RLS, atomic matchmaking via <code>FOR UPDATE SKIP LOCKED</code>,
+          and <code>pg_cron</code> scheduling.</li>
+        <li>Built the <strong>Next.js</strong> marketing site with a headless <strong>Playwright + FFmpeg</strong>
+          pipeline that renders UI demo videos.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Storyboard Engine <span class="desc">— AI story-to-video pipeline &amp; review
+            studio</span></span>
+        <span class="entry-date">2026</span>
+      </div>
+      <div class="stack">Python · FastAPI · React · TypeScript · ComfyUI API · RunPod · FFmpeg</div>
+      <ul>
+        <li>Multi-stage <strong>Python</strong> pipeline turning scripts into <strong>Kokoro TTS</strong> audio,
+          <strong>ComfyUI</strong> renders on <strong>RunPod GPUs</strong> (swappable Qwen / FLUX backends, character
+          anchoring), and <strong>FFmpeg</strong> 1080p video (<strong>630 panels / 86-min</strong> in <strong>~1.5
+            GPU-hours</strong>).</li>
+        <li>Shipped a local <strong>FastAPI + React</strong> QA studio backed by SQLite job queues, priority
+          re-render lanes, and keyboard review.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title"><a
+            href="https://chromewebstore.google.com/detail/blockit-time-blocking/hgoeelahkegphefndkijgcdifennoacl">Blockit</a>
+          <span class="desc">— time-blocking side panel</span></span>
+        <span class="entry-date">Chrome Web Store</span>
+      </div>
+      <div class="stack">TypeScript · React · Zustand · Tailwind CSS · Chrome Extensions (MV3)</div>
+      <ul>
+        <li>Published Chrome side-panel extension for hourly block scheduling directly alongside active tabs.</li>
+        <li>Persisted timers across MV3 service-worker sleep via <code>chrome.alarms</code>,
+          <code>chrome.storage</code>, and <code>chrome.offscreen</code> audio chimes.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title"><a href="https://github.com/rahulmehta53/extension-explorer">Extension
+            Explorer</a> <span class="desc">— Playwright extension sandbox &amp; DOM style extractor</span></span>
+        <span class="entry-date"><a href="https://github.com/rahulmehta53/extension-explorer">GitHub</a> · <a
+            href="https://rahulmehta.fyi/#demos">Demo</a></span>
+      </div>
+      <div class="stack">JavaScript · React 19 · Node.js · Express 5 · Playwright · Tailwind CSS</div>
+      <ul>
+        <li>Built a <strong>Node.js / Express + Playwright</strong> workbench booting MV3 extensions in isolated Chromium.</li>
+        <li>Injected a <strong>Shadow DOM</strong> extractor saving computed CSS, variables, and crops into a <strong>React</strong> lab.</li>
+      </ul>
+    </div>
+
+    <p class="also">
+      <b>Also shipped:</b> <a href="https://glidescape.vercel.app">GlideScape</a> · <a
+        href="https://chromewebstore.google.com/detail/youtube-content-filter/mmljiknbgchgaodppfollibfkagagoja">YouTube
+        Content Filter</a> · <a
+        href="https://chromewebstore.google.com/detail/chat-notifier/lamlbnlkecghnggbkfdhjckfinolpmgk">Chat
+        Notifier</a> · <a href="https://github.com/rahulmehta53/vantage-newtab">Vantage</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">B.Tech, Electrical &amp; Electronics Engineering <span class="desc">— ADGIPS, New Delhi</span></span>
+        <span class="entry-date">2017 — 2021</span>
+      </div>
+    </div>
+  </section>
+
+</main>
 </Base>
